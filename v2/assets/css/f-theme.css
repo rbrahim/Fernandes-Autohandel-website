@@ -1,0 +1,185 @@
+/*
+ * Version 2: bigger logo, theme switch button and the dark mode.
+ * Light mode = the light pages with the white menu (f-light.css).
+ * Dark mode  = every page dark, with the dark glass menu (f-nav.css).
+ * Loaded last, after any page-specific <style>.
+ */
+
+/* ================= Logo (bigger) + the right logo per theme ================= */
+.nav { padding-top: 8px; padding-bottom: 8px; }
+.nav__logo { display: flex; align-items: center; }
+.nav__logo img, html[data-theme="light"] body .nav__logo img { height: 54px; width: auto; }
+.nav__logo .logo-on-light { display: none; }
+html[data-theme="light"] .nav__logo .logo-on-light { display: block; }
+html[data-theme="light"] .nav__logo .logo-on-dark { display: none; }
+.mega { top: 92px; }
+.nav__item[aria-current="page"], .nav__links > a[aria-current="page"] { background: rgba(255,255,255,.12); color: #fff; }
+html[data-theme="light"] body .nav__item[aria-current="page"], html[data-theme="light"] body .nav__links > a[aria-current="page"] { background: var(--paper); color: var(--ink); }
+@media (max-width: 1100px) { .mega { top: 86px; } .nav__logo img, html[data-theme="light"] body .nav__logo img { height: 46px; } body.menu-open .nav__links { top: 86px; } }
+@media (max-width: 640px) { .nav__logo img, html[data-theme="light"] body .nav__logo img { height: 40px; } }
+
+/* ================= Theme switch ================= */
+.theme-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: rgba(255,255,255,.12); color: #fff; transition: background .2s, transform .2s; }
+.theme-btn:hover { background: rgba(255,255,255,.2); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn svg { width: 19px; height: 19px; grid-area: 1 / 1; transition: opacity .3s, transform .5s var(--ease); }
+.theme-btn .i-sun { opacity: 0; transform: rotate(-90deg) scale(.6); }
+html[data-theme="dark"] .theme-btn .i-sun { opacity: 1; transform: none; }
+html[data-theme="dark"] .theme-btn .i-moon { opacity: 0; transform: rotate(90deg) scale(.6); }
+html[data-theme="light"] .theme-btn { background: var(--paper); color: var(--ink); }
+html[data-theme="light"] .theme-btn:hover { background: var(--paper-2); }
+.nav__links { margin-left: auto; }
+@media (max-width: 1100px) { .theme-btn { margin-left: auto; } .nav .menu-btn { margin-left: 0; } }
+
+/* smooth change when the visitor switches */
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease !important; }
+
+/* ================= Dark mode ================= */
+html[data-theme="dark"] {
+  --paper: #141516;
+  --paper-2: #2a2d2e;
+  --white: #1e2021;
+  --ink: #f2f1ed;
+  --ink-2: rgba(242, 241, 237, .78);
+  --muted: #a3a19b;
+  --rule: rgba(255, 255, 255, .12);
+  --stone: #141516;
+  color-scheme: dark;
+}
+html[data-theme="dark"], html[data-theme="dark"] body { background: #141516; }
+html[data-theme="dark"] body { color: var(--ink); }
+html[data-theme="dark"] .block--white, html[data-theme="dark"] .block--stone { background: #181a1b; }
+/* every block reads as dark, so the side index and nav use their light-on-dark colours */
+html[data-theme="dark"] .dots a { color: var(--on-work); }
+
+/* surfaces that sat on light paper: no shadows, a hairline instead */
+html[data-theme="dark"] .card, html[data-theme="dark"] .svc a, html[data-theme="dark"] .used, html[data-theme="dark"] .loc,
+html[data-theme="dark"] .story__card, html[data-theme="dark"] .c3, html[data-theme="dark"] .tile, html[data-theme="dark"] .specs__table,
+html[data-theme="dark"] .rel a, html[data-theme="dark"] .ev__num, html[data-theme="dark"] .quote, html[data-theme="dark"] .panel,
+html[data-theme="dark"] .way, html[data-theme="dark"] .rule, html[data-theme="dark"] .step, html[data-theme="dark"] .pillar,
+html[data-theme="dark"] .q__cert, html[data-theme="dark"] .tl__item, html[data-theme="dark"] .heritage__text, html[data-theme="dark"] .vcard,
+html[data-theme="dark"] .vtable, html[data-theme="dark"] .bcard { box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
+html[data-theme="dark"] .svc a.svc--accent { background: var(--accent); }
+
+/* buttons and chips that were "ink background + white text" become light-on-dark */
+/* :where() keeps these at the weight of the base rule, so buttons with their own style keep it */
+:where(html[data-theme="dark"]) .btn { color: var(--paper); }
+:where(html[data-theme="dark"]) .btn--light { background: rgba(255,255,255,.1); color: var(--on-work); box-shadow: none; }
+:where(html[data-theme="dark"]) .btn--light i { background: var(--on-work); color: var(--work); }
+:where(html[data-theme="dark"]) .btn--ghost { color: inherit; }
+html[data-theme="dark"] .nav > .btn, html[data-theme="dark"] body[data-on] .nav .btn:not(.menu-btn) { background: #fff; color: #121212; }
+html[data-theme="dark"] .contact__cta .btn, html[data-theme="dark"] .tile--paint .btn { background: #fff; color: #121212; }
+html[data-theme="dark"] .contact__cta .btn i, html[data-theme="dark"] .tile--paint .btn i { background: #121212; color: #fff; }
+html[data-theme="dark"] .hero__ctas .btn--glass { background: rgba(255,255,255,.14); color: #fff; }
+html[data-theme="dark"] .hero__ctas .btn--glass i { background: #fff; color: #121212; }
+html[data-theme="dark"] .filters button.on, html[data-theme="dark"] .terms button.on, html[data-theme="dark"] .chips-pick input:checked + span,
+html[data-theme="dark"] .arrow, html[data-theme="dark"] .card__go, html[data-theme="dark"] .step i { background: var(--on-work); color: var(--work); }
+html[data-theme="dark"] .filters button { background: var(--white); color: var(--ink-2); box-shadow: 0 0 0 1px var(--rule); }
+html[data-theme="dark"] .seg button.on { background: #3a3d3e; box-shadow: none; }
+html[data-theme="dark"] .tl__item--now { background: var(--accent); }
+html[data-theme="dark"] .tl__item--now .tl__dot { box-shadow: 0 0 0 4px var(--accent); background: #fff; }
+html[data-theme="dark"] .form__ok { background: rgba(52,196,106,.14); color: #8fe0ad; }
+html[data-theme="dark"] .tag { background: rgba(255,255,255,.08); }
+html[data-theme="dark"] .used tr:hover td { background: rgba(255,255,255,.03); }
+html[data-theme="dark"] .open-now { background: rgba(255,255,255,.1); }
+html[data-theme="dark"] .rule svg { background: rgba(255,255,255,.08); }
+html[data-theme="dark"] ::selection { background: rgba(52,196,106,.35); }
+
+/* white studio photos: keep them on a light tile so the cut-out reads (no multiply on dark) */
+html[data-theme="dark"] .mcard__img, html[data-theme="dark"] .c3__img, html[data-theme="dark"] .mega__model img.is-studio { background: #ecece8; }
+html[data-theme="dark"] .conf__car img { mix-blend-mode: normal; }
+html[data-theme="dark"] .conf:not(.conf--photo) .conf__stage { background: radial-gradient(60% 55% at 50% 52%, #e9e8e4 0%, #d9d8d3 60%, #181a1b 100%); border-radius: 28px; }
+
+/* ================= Vehicles menu in dark mode ================= */
+html[data-theme="dark"] .mega { color: #fff; }
+html[data-theme="dark"] .mcard:hover { background: rgba(255,255,255,.06); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+html[data-theme="dark"] .mcard > .mcard__price { color: rgba(255,255,255,.8); }
+html[data-theme="dark"] .mcard-row__head img { filter: brightness(0) invert(1); }
+html[data-theme="dark"] .mtype__label, html[data-theme="dark"] .mcard-row__head span, html[data-theme="dark"] .mega__side-label { color: rgba(255,255,255,.55); }
+html[data-theme="dark"] a.mcard-row__head:hover span { color: var(--accent-2); }
+
+/* ================= Visuals instead of bare white surfaces ================= */
+/* service tiles with a photo behind the text */
+.svc a.svc--photo { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #1e2021; }
+.svc a.svc--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s var(--ease); }
+.svc a.svc--photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.35) 100%); }
+.svc a.svc--photo:hover img { transform: scale(1.05); }
+.svc a.svc--photo p { opacity: .9; }
+
+/* "ways" cards (rental & lease page) with a vehicle photo on top */
+.way--photo { overflow: hidden; padding-top: 0; }
+.way--photo img { width: calc(100% + 44px); margin: 0 -22px 10px; aspect-ratio: 16 / 7; object-fit: cover; }
+.way--accent { box-shadow: 0 0 0 2px var(--accent) !important; }
+@media (min-width: 1101px) and (max-height: 860px) { .way--photo img { aspect-ratio: 16 / 6; margin-bottom: 6px; } }
+
+/* rental rate table */
+.rates { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.rates th { text-align: left; font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0 6px 6px 0; }
+.rates td { padding: 6px 6px 6px 0; border-top: 1px solid var(--rule); }
+.rates td:first-child { color: var(--muted); }
+.rates .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rates td.num { font-weight: 500; }
+#r-out { grid-template-columns: 1fr auto; }
+#r-out .days-out { grid-column: 1 / -1; margin: 0; }
+
+/* a vehicle bleeding in from the side of a light block (data-visual on the block) */
+.block[data-visual] { isolation: isolate; }
+.block__visual { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(58vw, 980px); height: 72%; pointer-events: none; }
+.block__visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--vpos, center); }
+.block__visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--vbg, #f0f0ee) 0%, color-mix(in srgb, var(--vbg, #f0f0ee) 55%, transparent) 35%, transparent 70%), linear-gradient(180deg, var(--vbg, #f0f0ee) 0%, transparent 35%); }
+.block__visual--top { top: 0; bottom: auto; height: 46%; width: min(52vw, 900px); }
+.block__visual--top::after { background: linear-gradient(90deg, var(--vbg, #fcfcfb) 0%, color-mix(in srgb, var(--vbg, #fcfcfb) 40%, transparent) 40%, transparent 75%), linear-gradient(0deg, var(--vbg, #fcfcfb) 0%, transparent 45%), linear-gradient(180deg, color-mix(in srgb, var(--vbg, #fcfcfb) 70%, transparent) 0%, transparent 30%); }
+.block--white .block__visual { --vbg: #fcfcfb; }
+html[data-theme="dark"] .block--white .block__visual { --vbg: #181a1b; }
+.block[data-visual] .block__head .open-now { position: relative; z-index: 1; }
+
+/* quality: photo fills the empty lower part of the certificate card */
+.q__cert { grid-template-rows: auto 1fr; }
+.q__photo { grid-column: 1 / -1; position: relative; margin: 4px 0 0; border-radius: 18px; overflow: hidden; min-height: 160px; }
+.q__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html[data-theme="dark"] .block__visual { --vbg: #141516; }
+html[data-theme="dark"] .block__visual img { opacity: .75; }
+@media (max-width: 1100px) { .block__visual { width: 100%; height: 45%; opacity: .5; } }
+
+/* ================= Footer line: About link ================= */
+.legal a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Trucks dropdown: Truck Center card next to the series */
+.mcard-row--tc { display: block; }
+.mcard-row__head.mtc { padding: 16px 18px; border-radius: 16px; background: var(--paper-2, #f1f1ee); gap: 4px; }
+.mcard-row__head.mtc b { font-size: 17px; }
+.mcard-row__head.mtc span { text-transform: none; letter-spacing: 0; font: 400 13px var(--sans); }
+.mcard-row__head.mtc span:last-child { margin-top: 6px; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+html[data-theme="dark"] .mcard-row__head.mtc { background: rgba(255,255,255,.06); }
+html[data-theme="dark"] .mcard-row__head.mtc span:last-child { color: #7fd69a; }
+@media (max-width: 1100px) { .mcard-row__head.mtc { flex-direction: column; align-items: flex-start; } .mcard-row__head.mtc span { margin-left: 0; } }
+
+/* Service dropdown: roadside + WhatsApp cards side by side */
+.mtc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mcard-row__head.mtc--alert { background: #121212; color: #fff; }
+.mcard-row__head.mtc--alert span { color: rgba(255,255,255,.75); }
+.mcard-row__head.mtc--alert span:last-child { color: #ffd24a; }
+html[data-theme="dark"] .mcard-row__head.mtc--alert { background: #ffd24a; color: #121212; }
+html[data-theme="dark"] .mcard-row__head.mtc--alert span { color: rgba(18,18,18,.75); }
+html[data-theme="dark"] .mcard-row__head.mtc--alert span:last-child { color: #121212; }
+.wa-line { display: inline-flex; align-items: center; gap: 8px; }
+.wa-ic { width: 20px; height: 20px; flex: none; }
+.wa-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.wa-link .wa-ic { width: 17px; height: 17px; }
+.p-hero__card > span[aria-hidden="true"] .wa-ic { width: 26px; height: 26px; }
+.btn i .wa-ic { width: 16px; height: 16px; }
+@media (max-width: 1100px) { .mtc-pair { grid-template-columns: 1fr; } }
+
+/* contact block: the ghost button's circle is dark, so its arrow must be light (was dark on dark) */
+.contact__cta .btn--ghost i b, .tile--paint .btn--ghost i b { color: #fff; }
+
+/* About us / Service menus: photo tiles a bit larger than the model cards */
+.mega[data-mega="about"] .mtype__list, .mega[data-mega="service"] .mtype__list { grid-auto-columns: clamp(140px, 10.5vw, 190px); }
+.mcard--tile .mcard__img { background: #e9e8e4; }
+.mcard--tile b { font-size: 14px; line-height: 1.2; }
+
+/* animated logo (f-logo.js swaps the two logo images for inline SVGs of the same size) */
+.nav__logo svg.logo-svg { height: 54px; width: auto; aspect-ratio: 267 / 146; overflow: visible; }
+.logo-car { will-change: transform, opacity; }
+@media (max-width: 1100px) { .nav__logo svg.logo-svg { height: 46px; } }
+@media (max-width: 640px) { .nav__logo svg.logo-svg { height: 40px; } }

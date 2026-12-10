@@ -47,8 +47,8 @@ window.FAH_SPECS = {
 
 /* Brochures in assets/brochures/, by model id. */
 window.FAH_BROCHURES = {
-  'hr-v': 'assets/brochures/honda-hr-v.pdf',
-  'aion-v': 'assets/brochures/gac-aion-v.pdf',
-  'd-max': 'assets/brochures/isuzu-d-max-2026.pdf',
-  'mu-x': 'assets/brochures/isuzu-mu-x-2026.pdf'
+  'hr-v': '../assets/brochures/honda-hr-v.pdf',
+  'aion-v': '../assets/brochures/gac-aion-v.pdf',
+  'd-max': '../assets/brochures/isuzu-d-max-2026.pdf',
+  'mu-x': '../assets/brochures/isuzu-mu-x-2026.pdf'
 };

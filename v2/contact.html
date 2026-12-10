@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Fernandes Autohandel</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#01a54e">
+<meta name="description" content="Contact Fernandes Autohandel: Customer Contact Centre (+597) 475046, sales, service, lease and rental, Truck Center, 24/7 roadside assistance, opening hours and locations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/f-base.css?v=21">
+<link rel="stylesheet" href="assets/css/f-nav.css?v=21">
+<link rel="stylesheet" href="assets/css/f-model.css?v=21">
+<link rel="stylesheet" href="assets/css/f-pages.css?v=21">
+<link rel="stylesheet" href="assets/css/f-compact.css?v=21">
+<style>
+  :root { --stone: #efebe5; }
+  /* ---------- departments ---------- */
+  .depts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dept { border-radius: 24px; background: var(--white); box-shadow: 0 4px 16px rgba(0,0,0,.05); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .dept .mono { color: var(--muted); }
+  .dept h3 { font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+  .dept p { font-size: 14px; color: var(--ink-2); }
+  .dept ul { list-style: none; display: grid; gap: 6px; margin-top: auto; font-size: 15px; }
+  .dept li { display: flex; align-items: center; gap: 8px; }
+  .dept li > i { font-style: normal; width: 20px; text-align: center; color: var(--muted); }
+  .dept a { text-decoration: underline; text-underline-offset: 3px; }
+  .dept--alert { background: #121212; color: #fff; }
+  .dept--alert .mono, .dept--alert p, .dept--alert li > i { color: rgba(255,255,255,.7); }
+  .dept--alert h3 { color: #ffd24a; }
+  html[data-theme="dark"] .dept--alert { background: #ffd24a; color: #121212; }
+  html[data-theme="dark"] .dept--alert .mono, html[data-theme="dark"] .dept--alert p, html[data-theme="dark"] .dept--alert li > i { color: rgba(18,18,18,.7); }
+  html[data-theme="dark"] .dept--alert h3 { color: #121212; }
+  .dept .wa-ic { width: 20px; height: 20px; }
+  @media (max-width: 1100px) { .depts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .depts { grid-template-columns: 1fr; } }
+</style>
+<script src="assets/js/f-theme.js?v=1"></script>
+<link rel="stylesheet" href="assets/css/f-light.css?v=1">
+<link rel="stylesheet" href="assets/css/f-theme.css?v=27">
+</head>
+<body data-on="dark" data-home="index.html" data-img="../assets/img/">
+
+<header class="nav">
+  <a class="nav__logo" href="index.html"><img class="logo-on-dark" src="../assets/img/brand/fernandes-logo-white.png" alt="Fernandes Autohandel N.V."><img class="logo-on-light" src="../assets/img/brand/fernandes-logo.png" alt="Fernandes Autohandel N.V."></a>
+  <nav class="nav__links" id="nav">
+    <button class="nav__item" type="button" data-menu="vehicles" aria-expanded="false" aria-controls="mega-vehicles">Vehicles<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+    <button class="nav__item" type="button" data-menu="trucks" aria-expanded="false" aria-controls="mega-trucks">Trucks<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+    <a href="used.html">Used Cars</a>
+    <a href="rental-lease.html">Lease &amp; Rental</a>
+    <button class="nav__item" type="button" data-menu="about" aria-expanded="false" aria-controls="mega-about" aria-current="page">About us<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+    <button class="nav__item" type="button" data-menu="service" aria-expanded="false" aria-controls="mega-service">Service<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+  </nav>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  <a class="btn" href="index.html#contact">Test drive <i>↗</i></a>
+  <button class="btn menu-btn" data-menu-toggle aria-expanded="false" aria-controls="nav">Menu <i>≡</i></button>
+</header>
+<div class="mega" id="mega-vehicles" data-mega="vehicles" role="region" aria-label="Vehicles"></div>
+<div class="mega" id="mega-trucks" data-mega="trucks" role="region" aria-label="Trucks"></div>
+<div class="mega" id="mega-about" data-mega="about" role="region" aria-label="About us"></div>
+<div class="mega" id="mega-service" data-mega="service" role="region" aria-label="Service"></div>
+<nav class="dots" aria-label="Sections"></nav>
+
+<!-- 1 · Hero -->
+<section class="block block--dark p-hero" id="top" data-block="Contact">
+  <img src="../assets/img/service/kcc.jpg" alt="Fernandes Customer Contact Centre" style="object-position:center 35%">
+  <div class="p-hero__inner">
+    <div>
+      <span class="p-hero__kicker"><i></i>Contact · Customer Contact Centre</span>
+      <h1>Contact.</h1>
+      <p class="p-hero__lede">One number for everything: our Customer Contact Centre puts you through to sales, service, parts or lease &amp; rental. Or reach a department directly below.</p>
+    </div>
+    <div class="p-hero__side">
+      <a class="p-hero__card p-hero__card--accent" href="tel:+597475046"><div><b>(+597) 475046</b><span>Customer Contact Centre</span></div><span aria-hidden="true">☎</span></a>
+      <a class="p-hero__card" href="mailto:KCC@Fernandes.sr"><div><b>KCC@Fernandes.sr</b><span>We reply within one working day</span></div><span aria-hidden="true">✉</span></a>
+      <a class="p-hero__card" href="#roadside"><div><b>Roadside 24/7</b><span>891-8778 · 891-2388</span></div><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Departments -->
+<section class="block block--stone" id="departments" data-block="Departments">
+  <div class="block__head" data-reveal>
+    <h2 class="block__title block__title--sm">Who do you need<span>?</span></h2>
+    <span class="open-now" data-open-now>Open now</span>
+  </div>
+  <div class="depts" data-reveal>
+    <div class="dept">
+      <span class="mono">New vehicles</span><h3>Sales</h3>
+      <p>Honda, GAC and Isuzu: advice, quotes and test drives.</p>
+      <ul><li><span data-wa="891-9554"></span></li><li><i>☎</i><a href="tel:+597475046">(+597) 475046</a></li></ul>
+    </div>
+    <div class="dept">
+      <span class="mono">Workshop</span><h3>Service</h3>
+      <p>Maintenance, repairs and diagnosis. <a href="service.html#book">Book an appointment</a>.</p>
+      <ul><li><span data-wa="842-7943"></span></li><li><i>✉</i><a href="mailto:KCC@Fernandes.sr">KCC@Fernandes.sr</a></li></ul>
+    </div>
+    <div class="dept">
+      <span class="mono">Original parts</span><h3>Parts</h3>
+      <p>Original parts and accessories at the counter on Keizerstraat.</p>
+      <ul><li><i>☎</i><a href="tel:+597475046">(+597) 475046</a></li><li><i>→</i><a href="service.html#parts">Parts</a></li></ul>
+    </div>
+    <div class="dept">
+      <span class="mono">Lease &amp; Rental</span><h3>Lease &amp; Rental</h3>
+      <p>Business lease, private lease and rental by the week or month.</p>
+      <ul><li><i>☎</i><a href="tel:+597475046">475046 ext. 2037 / 2904</a></li><li><i>→</i><a href="rental-lease.html">Lease &amp; Rental</a></li></ul>
+    </div>
+    <div class="dept">
+      <span class="mono">Trucks · Wanica</span><h3>Truck Center</h3>
+      <p>Isuzu trucks: sales, service and parts at the ARDAC Complex.</p>
+      <ul><li><i>☎</i><a href="tel:+5978898885">(+597) 889-8885</a></li><li><i>☎</i><a href="tel:+5978887945">(+597) 888-7945</a></li></ul>
+    </div>
+    <div class="dept dept--alert" id="roadside">
+      <span class="mono">Day and night</span><h3>24/7 Roadside</h3>
+      <p>For vehicles bought at Fernandes, in Paramaribo, Wanica, Commewijne and Saramacca.</p>
+      <ul><li><i>☎</i><a href="tel:+5978918778">891-8778</a>&nbsp;· 05:00 – 17:00</li><li><i>☎</i><a href="tel:+5978912388">891-2388</a>&nbsp;· 17:00 – 05:00</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Message -->
+<section class="block m-price" id="message" data-block="Message">
+  <div class="block__head" data-reveal>
+    <h2 class="block__title block__title--sm">Send us a message<span>.</span></h2>
+    <p class="block__lede">A question, suggestion or complaint: the Customer Contact Centre reads every message and passes it to the right department.</p>
+  </div>
+  <div class="pgrid">
+    <div class="panel" data-reveal>
+      <form class="form" id="contact-form" data-mailto="KCC@Fernandes.sr" novalidate>
+        <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>New vehicle</option><option>Service &amp; repair</option><option>Parts</option><option>Lease &amp; rental</option><option>Trucks</option><option>Used cars</option><option>Suggestion or complaint</option><option>Other</option></select></label>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label class="full">Message<textarea name="msg" required></textarea></label>
+        <div class="full"><button class="btn btn--paint" type="submit">Send message <i>↗</i></button></div>
+        <p class="form__ok full" role="status">Your email program opens with the message to KCC@Fernandes.sr. In the live site the form sends it directly.</p>
+      </form>
+    </div>
+    <div class="panel" data-reveal>
+      <h4>Opening hours <span class="mono muted">Keizerstraat</span></h4>
+      <table class="hours"><tr><td>Monday – Friday</td><td>8:00 – 16:30</td></tr><tr><td>Saturday</td><td>9:00 – 13:00</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
+      <div class="tile" style="box-shadow:none;background:var(--paper)"><span class="mono muted">Jobs</span><h4>Want to work with us?</h4><p>See the <a href="careers.html" style="text-decoration:underline">vacancies</a> or email <a href="mailto:FAH.HRM@Fernandes.sr" style="text-decoration:underline">FAH.HRM@Fernandes.sr</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Locations -->
+<section class="block block--dark" id="visit" data-block="Visit us">
+  <div class="block__head" data-reveal>
+    <h2 class="block__title block__title--sm">Visit us<span>.</span></h2>
+  </div>
+  <div class="locs" data-reveal style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="loc">
+      <span class="mono" style="opacity:.6">Showroom · Workshop · Parts · KCC</span>
+      <h4>Fernandes Autohandel</h4>
+      <dl><dt>Address</dt><dd>Keizerstraat 105-117, Paramaribo</dd><dt>KCC</dt><dd><a href="tel:+597475046">(+597) 475046</a></dd><dt>Route</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Fernandes+Autohandel+Keizerstraat+105+Paramaribo" target="_blank" rel="noopener" style="text-decoration:underline">Directions ↗</a></dd></dl>
+      <div class="loc__img"><img src="../assets/img/fernandes/autoh-nwbouw-170714-fz70-011a_stagesmall.jpg" alt="Fernandes Autohandel on Keizerstraat"></div>
+    </div>
+    <div class="loc">
+      <span class="mono" style="opacity:.6">Trucks · Heavy equipment</span>
+      <h4>Fernandes Truck Center</h4>
+      <dl><dt>Address</dt><dd>Martin Luther Kingweg Br290 (ARDAC Complex), Wanica</dd><dt>Phone</dt><dd><a href="tel:+5978898885">(+597) 889-8885</a></dd><dt>Route</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=ARDAC+Complex+Martin+Luther+Kingweg+Wanica+Suriname" target="_blank" rel="noopener" style="text-decoration:underline">Directions ↗</a></dd></dl>
+      <div class="loc__img"><img src="../assets/img/trucks/f-series.jpg" alt="Isuzu trucks" style="object-position:70% center"></div>
+    </div>
+  </div>
+  <div class="legal"><span>Fernandes Autohandel N.V. · part of the FernandesGroup</span><span>Suggestion or complaint? We want to hear it.</span></div>
+</section>
+
+<script src="assets/data/models.js?v=22"></script>
+<script src="assets/js/f-base.js?v=21"></script>
+<script src="assets/js/f-nav.js?v=25"></script>
+<script src="assets/js/f-logo.js?v=2"></script>
+<script>
+(function () {
+  const WA = window.FAH.waIcon || '';
+  document.querySelectorAll('[data-wa]').forEach((s) => {
+    const n = s.dataset.wa;
+    s.outerHTML = `${WA}<a href="https://wa.me/597${n.replace('-', '')}" target="_blank" rel="noopener">WhatsApp ${n}</a>`;
+  });
+  // the form opens the visitor's mail program, addressed to the KCC (no server in the HTML phase)
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    const body = ['Name: ' + d.get('name'), 'Phone: ' + d.get('phone'), 'Email: ' + (d.get('email') || '-'), '', d.get('msg')].join('\n');
+    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent('Website: ' + d.get('subject'))}&body=${encodeURIComponent(body)}`;
+    form.classList.add('is-sent');
+    form.querySelector('.form__ok').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
