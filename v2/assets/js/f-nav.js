@@ -104,21 +104,29 @@
     const megas = {};
     document.querySelectorAll('[data-mega]').forEach((el) => { el.innerHTML = (MENUS[el.dataset.mega] || vehiclesHTML)(); el.classList.add('mega--cards'); megas[el.dataset.mega] = el; });
     const triggers = [...document.querySelectorAll('.nav__item[data-menu]')];
-    let closeTimer, openedAt = 0;
+    let closeTimer;
     const openMega = (w) => {
       clearTimeout(closeTimer);
-      if (w && !(megas[w] && megas[w].classList.contains('open'))) openedAt = performance.now();
       Object.entries(megas).forEach(([k, el]) => el.classList.toggle('open', k === w));
       triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.menu === w)));
     };
     const closeMega = () => openMega(null);
     const closeSoon = () => { clearTimeout(closeTimer); closeTimer = setTimeout(closeMega, 220); };
+    // The menu items are real links (Vehicles, Trucks, About us, Service).
+    // Mouse: hover opens the dropdown, a click goes to the page.
+    // Touch / small screens: the first tap opens the dropdown, a second tap goes to the page.
+    // Keyboard: Enter follows the link, Arrow down or Space opens the dropdown.
+    const tapToOpen = () => touch || innerWidth <= 1100;
     triggers.forEach((t) => {
-      t.addEventListener('click', () => {
-        if (innerWidth <= 1100) body.classList.remove('menu-open');   // mobile: the model sheet replaces the menu panel
-        // a click right after hover opened the menu must not close it again
-        if (t.getAttribute('aria-expanded') === 'true') { if (performance.now() - openedAt > 500) closeMega(); }
-        else openMega(t.dataset.menu);
+      t.addEventListener('click', (e) => {
+        if (!tapToOpen()) { closeMega(); return; }
+        if (t.getAttribute('aria-expanded') === 'true') return;      // second tap: follow the link
+        e.preventDefault();
+        if (innerWidth <= 1100) body.classList.remove('menu-open');   // mobile: the sheet replaces the menu panel
+        openMega(t.dataset.menu);
+      });
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); openMega(t.dataset.menu); const first = megas[t.dataset.menu] && megas[t.dataset.menu].querySelector('a'); if (first) first.focus(); }
       });
       if (!touch) { t.addEventListener('pointerenter', () => openMega(t.dataset.menu)); t.addEventListener('pointerleave', closeSoon); }
     });
