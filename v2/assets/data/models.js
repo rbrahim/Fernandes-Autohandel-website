@@ -25,7 +25,7 @@ window.FAH_MODELS = [
   { id: 'gs3',      world: 'vehicles', brand: 'GAC',   group: 'GAC',   name: 'GS3 Emzoom', type: 'Compact SUV', power: 'Petrol',   from: 29550, img: 'gac/gs3/hero.jpg',              pos: 'center', studio: 'gac/gs3/studio.jpg' },
   { id: 'emkoo',    world: 'vehicles', brand: 'GAC',   group: 'GAC',   name: 'Emkoo',      type: 'SUV',         power: 'Hybrid',   from: 37750, img: 'gac/emkoo/hero.jpg',            pos: 'center', studio: 'gac/emkoo/studio.jpg' },
   { id: 'aion-v',   world: 'vehicles', brand: 'GAC',   group: 'GAC',   name: 'Aion V',     type: 'SUV',         power: 'Electric', page: 'aion-v.html', from: 39450, img: 'gac/aion/r23.jpg',  pos: '40% center', yt: '8hLUmLvYkgw', ytBy: 'GAC Pakistan', studio: 'gac/aion/studio.jpg' },
-  { id: 'hyptec',   world: 'vehicles', brand: 'GAC',   group: 'GAC',   name: 'Hyptec',     type: 'SUV',         power: 'Electric', from: 54800, img: 'gac/hyptec/placeholder.jpg',    pos: 'center', studio: 'gac/hyptec/placeholder.jpg', noPhoto: true },
+  { id: 'hyptec',   world: 'vehicles', brand: 'GAC',   group: 'GAC',   name: 'Hyptec',     type: 'SUV',         power: 'Electric', from: 54800, img: 'gac/hyptec/hero.jpg',         pos: '40% 60%', studio: 'gac/hyptec/studio.jpg' },
   { id: 'gs8',      world: 'vehicles', brand: 'GAC',   group: 'GAC',   name: 'GS8',        type: '7-seat SUV',  power: 'Hybrid',   from: 59950, img: 'gac/gs8/pr15.jpg',              pos: 'center', studio: 'gac/gs8/studio.jpg' },
   { id: 's7',       world: 'vehicles', brand: 'GAC',   group: 'GAC',   name: 'S7',         type: '7-seat SUV',  power: 'Plug-in hybrid', from: 60500, img: 'gac/s7/w8.jpg',          pos: 'center', studio: 'gac/s7/studio.jpg' },
   // ---------- Isuzu ----------
