@@ -10,6 +10,15 @@
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#01a54e">
 <meta name="description" content="Fernandes Autohandel, Paramaribo, since 1953. New Honda, GAC and Isuzu vehicles, Isuzu trucks, used cars, lease, rental and 24/7 service.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fernandes Autohandel">
+<meta property="og:title" content="Fernandes Autohandel — Honda, GAC &amp; Isuzu in Suriname">
+<meta property="og:description" content="Fernandes Autohandel, Paramaribo, since 1953. New Honda, GAC and Isuzu vehicles, Isuzu trucks, used cars, lease, rental and 24/7 service.">
+<meta property="og:url" content="https://fernandes-autohandel-website.support-6dc.workers.dev/v2/index.html">
+<meta property="og:image" content="https://fernandes-autohandel-website.support-6dc.workers.dev/assets/img/og/fernandes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
@@ -20,8 +29,7 @@
   /* ================= Hero: drone shot of Fernandes Autohandel ================= */
   .hero { padding: 0; justify-content: flex-end; color: #fff; background: #0e0f10; }
   .hero__media { position: absolute; inset: 0; overflow: hidden; }
-  .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: drone 28s ease-in-out infinite alternate; transform-origin: 60% 40%; }
-  @keyframes drone { from { transform: scale(1.06) translate(0, 0); } to { transform: scale(1.18) translate(-2%, 1.5%); } }
+  .hero__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,0) 26%, rgba(10,11,12,.1) 48%, rgba(10,11,12,.9) 100%), linear-gradient(90deg, rgba(10,11,12,.55) 0%, rgba(10,11,12,0) 55%); }
   .hero__inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding: 0 var(--gutter) clamp(32px, 6vh, 60px); }
   .hero__kicker { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
@@ -38,7 +46,39 @@
   .hero__brand img { height: 26px; width: 74px; object-fit: contain; object-position: left center; filter: brightness(0) invert(1); }
   .hero__brand b { font-weight: 600; letter-spacing: -.02em; }
   .hero__brand small { display: block; font-size: 12px; opacity: .65; font-weight: 400; }
-  .hero__todo { position: absolute; z-index: 3; top: 104px; right: var(--gutter); font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; background: #ffe9a8; color: #121212; }
+  /* Drone video: sign switches on, labels follow the building, brand marks on hover */
+  .hero__media video, .hero__media .hero__still, .hero__off { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: none; }
+  .hero__off { pointer-events: none; display: none; }
+  .fah-intro .hero__off { display: block; }
+  .fah-intro .hero__inner { opacity: 0; transform: translateY(14px); pointer-events: none; }
+  .hero__off.is-lit { animation: sign-on .95s linear forwards; }
+  @keyframes sign-on { 0% { opacity: 1; } 14% { opacity: 1; } 15% { opacity: .2; } 22% { opacity: .2; } 23% { opacity: 1; } 36% { opacity: 1; } 37% { opacity: 0; } 44% { opacity: 0; } 45% { opacity: .6; } 52% { opacity: .6; } 60%, 100% { opacity: 0; } }
+  .hero__inner { transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  /* Compact headline once the drone pulls back (f-hero.js adds .is-compact) */
+  .hero h1, .hero__lede { transition: font-size .9s var(--ease), margin .9s var(--ease), opacity .6s var(--ease), max-height .9s var(--ease); }
+  .hero__lede { max-height: 8em; overflow: hidden; }
+  .hero.is-compact h1 { font-size: clamp(40px, 4.6vw, 80px); max-width: 16ch; margin: 12px 0 14px; }
+  .hero.is-compact .hero__lede { opacity: 0; max-height: 0; }
+  .hero.is-compact .hero__ctas { margin-top: 0; }
+  .hero__ctas { transition: margin .9s var(--ease); }
+  @media (prefers-reduced-motion: reduce) { .hero h1, .hero__lede, .hero__ctas { transition: none; } }
+  .hero__pins { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .pin { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .6s var(--ease); will-change: transform; }
+  .pin.is-on { opacity: 1; }
+  .pin { display: flex; align-items: center; gap: 0; color: #fff; }
+  .pin.is-on { pointer-events: auto; }
+  .pin > i { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(14,15,16,.55), 0 2px 6px rgba(0,0,0,.5); flex: none; }
+  .pin > span { display: grid; margin: -5px 0 0 28px; padding: 7px 13px 8px; border-radius: 14px; background: rgba(14,15,16,.58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(255,255,255,.14); white-space: nowrap; position: relative; transition: background .2s; }
+  .pin > span::before { content: ''; position: absolute; right: 100%; top: 50%; width: 24px; height: 1px; background: rgba(255,255,255,.55); }
+  .pin b { font: 600 14px var(--sans); letter-spacing: -.01em; }
+  .pin small { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+  a.pin:hover > span, a.pin:focus-visible > span { background: rgba(14,15,16,.82); }
+  .hero__status { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 14px; padding: 7px 13px; border-radius: 999px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; background: rgba(14,15,16,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+  .hero__status:empty { display: none; }
+  .hero__status i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; }
+  .hero__status[data-state="closed"] i { background: #ff6b5e; }
+  .hero__status a { padding-left: 10px; border-left: 1px solid rgba(255,255,255,.25); text-decoration: underline; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .hero__inner { transition: none; } }
 
   /* ================= Vehicles: one rail, filter by brand and category ================= */
   .range { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -108,14 +148,14 @@
     .rail { grid-auto-columns: 82%; }
     .card { min-height: 380px; }
     .hero__brands { grid-template-columns: 1fr; }
-    .hero__todo { top: 96px; left: var(--gutter); right: auto; }
     .trk { grid-template-columns: 1fr; }
     .trk a { min-height: 200px; }
   }
 </style>
 <script src="assets/js/f-theme.js?v=21"></script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)){const c=document.documentElement.classList;c.add('fah-intro')}}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/f-light.css?v=21">
-<link rel="stylesheet" href="assets/css/f-theme.css?v=27">
+<link rel="stylesheet" href="assets/css/f-theme.css?v=28">
 </head>
 <body data-on="dark" data-home="" data-img="../assets/img/">
 
@@ -139,11 +179,20 @@
 <div class="mega" id="mega-service" data-mega="service" role="region" aria-label="Service"></div>
 <nav class="dots" aria-label="Sections"></nav>
 
-<section class="block block--dark hero" id="top" data-block="Start">
-  <div class="hero__media"><img src="../assets/img/fernandes/autoh-nwbouw-170714-fz70-011a_stagesmall.jpg" alt="Fernandes Autohandel on Keizerstraat, Paramaribo"></div>
-  <span class="hero__todo">Temporary photo · drone shot is scheduled</span>
+<section class="block block--dark hero" id="top" data-block="Start" data-drone>
+  <div class="hero__media">
+    <video data-poster="../assets/video/hero-poster.jpg" muted playsinline loop preload="none" aria-label="Drone shot of Fernandes Autohandel on Keizerstraat, Paramaribo, at night"></video>
+    <img class="hero__off" src="../assets/video/hero-poster-off.jpg" alt="" decoding="async">
+  </div>
+  <div class="hero__pins">
+    <a class="pin" data-pt="showroom" data-from="3.2" href="#vehicles"><i></i><span><b>Showroom</b><small>Honda · Isuzu</small></span></a>
+    <a class="pin" data-pt="gac" data-from="3.2" href="gac.html"><i></i><span><b>GAC showroom</b><small>Aion · Hyptec · GS8</small></span></a>
+    <a class="pin" data-pt="workshop" data-from="4.8" href="service.html"><i></i><span><b>Workshop</b><small>Service &amp; repairs</small></span></a>
+    <span class="pin" data-pt="yard" data-from="4.8"><i></i><span><b>Yard</b><small>Vehicles &amp; parts</small></span></span>
+  </div>
   <div class="hero__inner">
     <div>
+      <div class="hero__status" aria-live="polite"></div>
       <span class="hero__kicker"><i></i>Fernandes Autohandel · Paramaribo · since 1953</span>
       <h1>Helping Suriname move.</h1>
       <p class="hero__lede">New Honda, GAC and Isuzu vehicles, Isuzu trucks, used cars, lease and rental, with our own workshop and help on the road day and night.</p>
@@ -242,7 +291,7 @@
       <span class="mono" style="opacity:.6">Showroom · Workshop · Parts</span>
       <h4>Fernandes Autohandel</h4>
       <dl><dt>Address</dt><dd>Keizerstraat 105-117, Paramaribo</dd><dt>Phone</dt><dd>(+597) 475046</dd><dt>Sales</dt><dd>WhatsApp 891-9554</dd><dt>Service</dt><dd>WhatsApp 842-7943</dd></dl>
-      <div class="loc__img"><img src="../assets/img/fernandes/autoh-nwbouw-170714-fz70-011a_stagesmall.jpg" alt=""></div>
+      <div class="loc__img" data-hover-video="../assets/video/facade-720.mp4"><img src="../assets/video/facade-poster.jpg" alt="" loading="lazy"></div>
     </div>
     <div class="loc">
       <span class="mono" style="opacity:.6">Trucks · Heavy equipment</span>
@@ -258,6 +307,8 @@
 <script src="assets/data/used.js?v=21"></script>
 <script src="assets/js/f-base.js?v=21"></script>
 <script src="assets/js/f-nav.js?v=26"></script>
+<script src="assets/js/f-locvideo.js?v=1"></script>
+<script src="assets/js/f-hero.js?v=10"></script>
 <script src="assets/js/f-logo.js?v=2"></script>
 <script>
 (function () {

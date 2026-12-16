@@ -2,7 +2,7 @@
 
 /* ---------- page hero (photo + title) ---------- */
 .p-hero { padding: 0; justify-content: flex-end; color: #fff; }
-.p-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p-hero > img, .p-hero > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .p-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,13,14,.55) 0%, rgba(12,13,14,0) 26%, rgba(12,13,14,.15) 50%, rgba(12,13,14,.88) 100%); }
 .p-hero__inner { position: relative; z-index: 2; padding: 0 var(--gutter) clamp(32px, 6vh, 56px); display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
 .p-hero__kicker { display: inline-flex; align-items: center; gap: 10px; font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .9; }

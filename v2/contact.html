@@ -10,13 +10,22 @@
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#01a54e">
 <meta name="description" content="Contact Fernandes Autohandel: Customer Contact Centre (+597) 475046, sales, service, lease and rental, Truck Center, 24/7 roadside assistance, opening hours and locations.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fernandes Autohandel">
+<meta property="og:title" content="Contact — Fernandes Autohandel">
+<meta property="og:description" content="Contact Fernandes Autohandel: Customer Contact Centre (+597) 475046, sales, service, lease and rental, Truck Center, 24/7 roadside assistance, opening hours and locations.">
+<meta property="og:url" content="https://fernandes-autohandel-website.support-6dc.workers.dev/v2/contact.html">
+<meta property="og:image" content="https://fernandes-autohandel-website.support-6dc.workers.dev/assets/img/og/fernandes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/f-base.css?v=21">
 <link rel="stylesheet" href="assets/css/f-nav.css?v=21">
 <link rel="stylesheet" href="assets/css/f-model.css?v=21">
-<link rel="stylesheet" href="assets/css/f-pages.css?v=21">
+<link rel="stylesheet" href="assets/css/f-pages.css?v=22">
 <link rel="stylesheet" href="assets/css/f-compact.css?v=21">
 <style>
   :root { --stone: #efebe5; }
@@ -39,10 +48,23 @@
   .dept .wa-ic { width: 20px; height: 20px; }
   @media (max-width: 1100px) { .depts { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .depts { grid-template-columns: 1fr; } }
+
+  /* Visit us: the drone still turns into a schematic map of both locations while you scroll */
+  .vmap { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 7; background: #0c0d0e; margin-bottom: 12px; --p: 0; }
+  .vmap__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: calc(1 - var(--p) * 1.25); transform: scale(calc(1 + var(--p) * .35)); transform-origin: 55% 45%; }
+  .vmap__map { position: absolute; inset: 0; width: 100%; height: 100%; opacity: clamp(0, calc(var(--p) * 1.6 - .25), 1); transform: scale(calc(1.12 - var(--p) * .12)); transform-origin: 74% 37%; }
+  .vmap__route { stroke-dasharray: 1400; stroke-dashoffset: calc(1400 - 1400 * clamp(0, (var(--p) - .45) * 2.2, 1)); }
+  .vmap__pin { position: absolute; transform: translate(-50%, calc(-100% + 7px)); display: grid; justify-items: center; gap: 6px; color: #fff; opacity: clamp(0, calc((var(--p) - .55) * 4), 1); }
+  .vmap__pin b { display: grid; padding: 9px 14px 10px; border-radius: 14px; background: rgba(14,15,16,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgba(255,255,255,.14); font-weight: 600; letter-spacing: -.01em; white-space: nowrap; text-align: center; }
+  .vmap__pin small { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+  .vmap__pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(14,15,16,.6), 0 2px 6px rgba(0,0,0,.5); }
+  .vmap__pin:hover b { background: rgba(14,15,16,.9); }
+  .vmap__note { position: absolute; left: 20px; bottom: 16px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); opacity: clamp(0, calc((var(--p) - .6) * 4), 1); }
+  @media (max-width: 760px) { .vmap { aspect-ratio: 4 / 5; } .vmap__pin b { font-size: 14px; padding: 7px 10px 8px; } }
 </style>
 <script src="assets/js/f-theme.js?v=1"></script>
 <link rel="stylesheet" href="assets/css/f-light.css?v=1">
-<link rel="stylesheet" href="assets/css/f-theme.css?v=27">
+<link rel="stylesheet" href="assets/css/f-theme.css?v=28">
 </head>
 <body data-on="dark" data-home="index.html" data-img="../assets/img/">
 
@@ -154,12 +176,33 @@
   <div class="block__head" data-reveal>
     <h2 class="block__title block__title--sm">Visit us<span>.</span></h2>
   </div>
+  <div class="vmap" data-vmap>
+    <img class="vmap__photo" src="../assets/video/hero-wide.jpg" alt="Drone shot of Fernandes Autohandel on Keizerstraat at night" loading="lazy" decoding="async">
+    <svg class="vmap__map" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><pattern id="vgrid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgba(255,255,255,.05)"/></pattern></defs>
+      <rect width="1600" height="700" fill="url(#vgrid)"/>
+      <!-- Suriname River on the east side of Paramaribo, flowing north -->
+      <path d="M1420 720 C1380 600 1330 520 1350 420 S1300 200 1340 -20" fill="none" stroke="rgba(90,160,200,.28)" stroke-width="46" stroke-linecap="round"/>
+      <!-- roads (schematic) -->
+      <g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3">
+        <path d="M1240 40 L1180 700"/><path d="M820 120 L1330 300"/><path d="M900 40 C1000 200 1100 260 1260 260"/><path d="M560 700 C700 520 820 440 980 400"/>
+      </g>
+      <path d="M1215 255 C1100 300 960 330 860 400 S560 560 455 545" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="6" stroke-linecap="round"/>
+      <path class="vmap__route" d="M1215 255 C1100 300 960 330 860 400 S560 560 455 545" fill="none" stroke="#01a54e" stroke-width="5" stroke-linecap="round"/>
+      <text x="1268" y="560" fill="rgba(140,190,220,.55)" font-family="Geist Mono, monospace" font-size="18" letter-spacing="3" transform="rotate(-78 1268 560)">SURINAME RIVER</text>
+      <text x="980" y="120" fill="rgba(255,255,255,.28)" font-family="Geist Mono, monospace" font-size="20" letter-spacing="4">PARAMARIBO</text>
+      <text x="300" y="640" fill="rgba(255,255,255,.28)" font-family="Geist Mono, monospace" font-size="20" letter-spacing="4">WANICA</text>
+    </svg>
+    <a class="vmap__pin" data-x="1215" data-y="255" style="left:76%;top:36.4%" href="https://www.google.com/maps/search/?api=1&amp;query=Fernandes+Autohandel+Keizerstraat+105+Paramaribo" target="_blank" rel="noopener"><b>Fernandes Autohandel<small>Keizerstraat 105-117</small></b><i></i></a>
+    <a class="vmap__pin" data-x="455" data-y="545" style="left:28.4%;top:77.9%" href="https://www.google.com/maps/search/?api=1&amp;query=ARDAC+Complex+Martin+Luther+Kingweg+Wanica+Suriname" target="_blank" rel="noopener"><b>Truck Center<small>Martin Luther Kingweg · Wanica</small></b><i></i></a>
+    <span class="vmap__note">Schematic · not to scale</span>
+  </div>
   <div class="locs" data-reveal style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
     <div class="loc">
       <span class="mono" style="opacity:.6">Showroom · Workshop · Parts · KCC</span>
       <h4>Fernandes Autohandel</h4>
       <dl><dt>Address</dt><dd>Keizerstraat 105-117, Paramaribo</dd><dt>KCC</dt><dd><a href="tel:+597475046">(+597) 475046</a></dd><dt>Route</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Fernandes+Autohandel+Keizerstraat+105+Paramaribo" target="_blank" rel="noopener" style="text-decoration:underline">Directions ↗</a></dd></dl>
-      <div class="loc__img"><img src="../assets/img/fernandes/autoh-nwbouw-170714-fz70-011a_stagesmall.jpg" alt="Fernandes Autohandel on Keizerstraat"></div>
+      <div class="loc__img" data-hover-video="../assets/video/facade-720.mp4"><img src="../assets/video/facade-poster.jpg" alt="Fernandes Autohandel on Keizerstraat at night" loading="lazy"></div>
     </div>
     <div class="loc">
       <span class="mono" style="opacity:.6">Trucks · Heavy equipment</span>
@@ -174,6 +217,7 @@
 <script src="assets/data/models.js?v=24"></script>
 <script src="assets/js/f-base.js?v=21"></script>
 <script src="assets/js/f-nav.js?v=26"></script>
+<script src="assets/js/f-locvideo.js?v=1"></script>
 <script src="assets/js/f-logo.js?v=2"></script>
 <script>
 (function () {
@@ -193,6 +237,25 @@
     form.classList.add('is-sent');
     form.querySelector('.form__ok').style.display = 'block';
   });
+})();
+</script>
+<script>
+// Visit us: drone still -> map, driven by scroll position (no animation for reduced motion: map shown).
+(() => {
+  const el = document.querySelector('[data-vmap]'); if (!el) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--p', 1); return; }
+  let raf = 0;
+  const upd = () => { raf = 0; const r = el.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .6)));
+    el.style.setProperty('--p', p.toFixed(3)); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  // keep the pins on their map points whatever the crop (the map is drawn with 'slice')
+  const svg = el.querySelector('svg');
+  const pin = () => { const m = svg.getScreenCTM(), r = el.getBoundingClientRect(); if (!m) return;
+    el.querySelectorAll('.vmap__pin').forEach((a) => { const pt = new DOMPoint(+a.dataset.x, +a.dataset.y).matrixTransform(m);
+      a.style.left = (pt.x - r.left) + 'px'; a.style.top = (pt.y - r.top) + 'px'; }); };
+  const base = getComputedStyle(svg).transform; svg.style.transform = 'none'; pin(); svg.style.transform = '';
+  addEventListener('resize', () => { svg.style.transform = 'none'; pin(); svg.style.transform = ''; upd(); }); upd();
 })();
 </script>
 </body>

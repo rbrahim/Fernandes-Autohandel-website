@@ -183,3 +183,8 @@ html[data-theme="dark"] .mcard-row__head.mtc--alert span:last-child { color: #12
 .logo-car { will-change: transform, opacity; }
 @media (max-width: 1100px) { .nav__logo svg.logo-svg { height: 46px; } }
 @media (max-width: 640px) { .nav__logo svg.logo-svg { height: 40px; } }
+
+/* Location card: drone loop fades in over the still on hover (f-locvideo.js) */
+.loc__img[data-hover-video] { position: relative; }
+.loc__img[data-hover-video] video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
+.loc__img[data-hover-video].is-playing video { opacity: 1; }
