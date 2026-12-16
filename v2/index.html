@@ -54,9 +54,10 @@
   .hero__off.is-lit { animation: sign-on .95s linear forwards; }
   @keyframes sign-on { 0% { opacity: 1; } 14% { opacity: 1; } 15% { opacity: .2; } 22% { opacity: .2; } 23% { opacity: 1; } 36% { opacity: 1; } 37% { opacity: 0; } 44% { opacity: 0; } 45% { opacity: .6; } 52% { opacity: .6; } 60%, 100% { opacity: 0; } }
   .hero__inner { transition: opacity .9s var(--ease), transform .9s var(--ease); }
-  /* Compact headline once the drone pulls back (f-hero.js adds .is-compact) */
+  /* Compact headline by default; the full text opens on hover / focus of the text block (f-hero.js) */
   .hero h1, .hero__lede { transition: font-size .9s var(--ease), margin .9s var(--ease), opacity .6s var(--ease), max-height .9s var(--ease); }
   .hero__lede { max-height: 8em; overflow: hidden; }
+  .hero__inner > div:first-child { justify-self: start; }
   .hero.is-compact h1 { font-size: clamp(40px, 4.6vw, 80px); max-width: 16ch; margin: 12px 0 14px; }
   .hero.is-compact .hero__lede { opacity: 0; max-height: 0; }
   .hero.is-compact .hero__ctas { margin-top: 0; }
@@ -179,7 +180,7 @@
 <div class="mega" id="mega-service" data-mega="service" role="region" aria-label="Service"></div>
 <nav class="dots" aria-label="Sections"></nav>
 
-<section class="block block--dark hero" id="top" data-block="Start" data-drone>
+<section class="block block--dark hero is-compact" id="top" data-block="Start" data-drone>
   <div class="hero__media">
     <video data-poster="../assets/video/hero-poster.jpg" muted playsinline loop preload="none" aria-label="Drone shot of Fernandes Autohandel on Keizerstraat, Paramaribo, at night"></video>
     <img class="hero__off" src="../assets/video/hero-poster-off.jpg" alt="" decoding="async">
@@ -308,7 +309,7 @@
 <script src="assets/js/f-base.js?v=21"></script>
 <script src="assets/js/f-nav.js?v=26"></script>
 <script src="assets/js/f-locvideo.js?v=1"></script>
-<script src="assets/js/f-hero.js?v=10"></script>
+<script src="assets/js/f-hero.js?v=11"></script>
 <script src="assets/js/f-logo.js?v=2"></script>
 <script>
 (function () {
