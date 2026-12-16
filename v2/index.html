@@ -47,12 +47,10 @@
   .hero__brand b { font-weight: 600; letter-spacing: -.02em; }
   .hero__brand small { display: block; font-size: 12px; opacity: .65; font-weight: 400; }
   /* Drone video: sign switches on, labels follow the building, brand marks on hover */
-  .hero__media video, .hero__media .hero__still, .hero__off { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: none; }
-  .hero__off { pointer-events: none; display: none; }
-  .fah-intro .hero__off { display: block; }
+  .hero__media video, .hero__media .hero__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: none; }
+  .hero__media video { opacity: 0; transition: opacity .5s var(--ease); }
+  .hero__media video.is-ready { opacity: 1; }
   .fah-intro .hero__inner { opacity: 0; transform: translateY(14px); pointer-events: none; }
-  .hero__off.is-lit { animation: sign-on .95s linear forwards; }
-  @keyframes sign-on { 0% { opacity: 1; } 14% { opacity: 1; } 15% { opacity: .2; } 22% { opacity: .2; } 23% { opacity: 1; } 36% { opacity: 1; } 37% { opacity: 0; } 44% { opacity: 0; } 45% { opacity: .6; } 52% { opacity: .6; } 60%, 100% { opacity: 0; } }
   .hero__inner { transition: opacity .9s var(--ease), transform .9s var(--ease); }
   /* Compact headline by default; the full text opens on hover / focus of the text block (f-hero.js) */
   .hero h1, .hero__lede { transition: font-size .9s var(--ease), margin .9s var(--ease), opacity .6s var(--ease), max-height .9s var(--ease); }
@@ -182,8 +180,7 @@
 
 <section class="block block--dark hero is-compact" id="top" data-block="Start" data-drone>
   <div class="hero__media">
-    <video data-poster="../assets/video/hero-poster.jpg" muted playsinline loop preload="none" aria-label="Drone shot of Fernandes Autohandel on Keizerstraat, Paramaribo, at night"></video>
-    <img class="hero__off" src="../assets/video/hero-poster-off.jpg" alt="" decoding="async">
+    <video muted playsinline loop preload="none" aria-label="Drone shot of Fernandes Autohandel on Keizerstraat, Paramaribo, at night"></video>
   </div>
   <div class="hero__pins">
     <a class="pin" data-pt="showroom" data-from="3.2" href="#vehicles"><i></i><span><b>Showroom</b><small>Honda · Isuzu</small></span></a>
@@ -310,7 +307,7 @@
 <script src="assets/js/f-base.js?v=21"></script>
 <script src="assets/js/f-nav.js?v=26"></script>
 <script src="assets/js/f-locvideo.js?v=1"></script>
-<script src="assets/js/f-hero.js?v=12"></script>
+<script src="assets/js/f-hero.js?v=16"></script>
 <script src="assets/js/f-logo.js?v=2"></script>
 <script>
 (function () {
