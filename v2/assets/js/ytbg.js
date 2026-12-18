@@ -17,6 +17,7 @@
   // Only reveal a frame once YouTube reports it is actually playing (state 1),
   // so a blocked autoplay never shows YouTube's own thumbnail and play button.
   const frames = new Map();
+  const HIDE_MS = 3800;   // how long YouTube's own controls stay on screen after a start or jump
   const cmd = (frame, func, args) =>
     frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: args || [] }), '*');
   const noCaptions = (frame) => { cmd(frame, 'unloadModule', ['captions']); cmd(frame, 'unloadModule', ['cc']); };
@@ -28,15 +29,32 @@
     if (!info) return;
     frames.forEach((el, frame) => {
       if (frame.contentWindow !== e.source) return;
-      if (info.playerState !== undefined) el.classList.toggle('is-live', info.playerState === 1);
-      // Captions draw a black box across the middle of the cropped video: switch them off
-      // whenever playback (re)starts, YouTube turns them back on after a seek or loop.
+      // YouTube shows its own controls (prev / pause / next on a dark bar) for about 3 s whenever
+      // playback starts or jumps. The video is only shown once they have faded (HIDE_MS);
+      // until then the poster stays up.
+      const reveal = () => setTimeout(() => {
+        el.dataset.ytShown = '1'; delete el.dataset.ytLoop; el.classList.add('is-live');
+      }, HIDE_MS);
+      if (info.playerState === 1 && !el.dataset.ytShown) { el.dataset.ytShown = 'wait'; reveal(); }
+      else if (info.playerState !== undefined && el.dataset.ytShown === '1' && !el.dataset.ytLoop) {
+        el.classList.toggle('is-live', info.playerState === 1);
+      }
+      // Captions draw a black box across the middle of the cropped video: keep them off.
       if (info.playerState === 1) noCaptions(frame);
-      // Cut the pay-off: jump back to 0 just before the end slate starts.
+      // Cut the pay-off: fade to the poster a second before the end slate, jump back to 0
+      // while hidden, and fade the video in again once YouTube's controls are gone.
       const end = parseFloat(el.dataset.ytEnd);
-      if (end && typeof info.currentTime === 'number' && info.currentTime >= end) {
-        frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [0, true] }), '*');
+      const t = info.currentTime;
+      if (!end || typeof t !== 'number') return;
+      if (t >= end - 1 && !el.dataset.ytLoop && el.dataset.ytShown === '1') {
+        el.dataset.ytLoop = 'fading';
+        el.classList.remove('is-live');
+      }
+      if (t >= end && el.dataset.ytLoop === 'fading') {
+        el.dataset.ytLoop = 'jumped';
+        cmd(frame, 'seekTo', [0, true]);
         noCaptions(frame);
+        reveal();
       }
     });
   });
