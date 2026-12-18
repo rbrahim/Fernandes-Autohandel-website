@@ -97,7 +97,7 @@
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .step { border-radius: 22px; background: var(--white); box-shadow: 0 0 0 1px var(--rule); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
 .step i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font: 600 14px var(--sans); font-style: normal; }
-.step h4 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.step h4, .step h3 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
 .step p { font-size: 14px; color: var(--ink-2); }
 .offer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-height: 0; margin-top: 12px; }
 .offer a { position: relative; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; color: #fff; min-height: 220px; isolation: isolate; }
@@ -262,3 +262,28 @@
 
 /* about: location photos a little flatter so the block fits one screen */
 #visit .loc__img { aspect-ratio: 16 / 6; }
+
+/* ---------- lease: what's included (photo + list) ---------- */
+.lx { display: grid; grid-template-columns: 1fr 1.1fr; gap: 12px; flex: 1; min-height: 0; }
+.lx__photo { position: relative; margin: 0; border-radius: 28px; overflow: hidden; min-height: 320px; }
+.lx__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lx__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.7), rgba(0,0,0,0) 45%); }
+.lx__photo figcaption { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #fff; display: flex; flex-direction: column; gap: 4px; }
+.lx__photo figcaption b { font-size: clamp(28px, 3vw, 44px); font-weight: 700; letter-spacing: -.05em; line-height: .95; }
+.lx__photo figcaption span { font-size: 15px; opacity: .9; }
+.lx__list { display: flex; flex-direction: column; gap: 10px; }
+.lx__item { flex: 1; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; border-radius: 20px; background: var(--white); box-shadow: 0 0 0 1px var(--rule); padding: 14px 18px; }
+.lx__item svg { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--paper); color: var(--accent-2, var(--paint)); }
+.lx__item b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.lx__item span { font-size: 14px; color: var(--ink-2); }
+.lx__item--plain { background: var(--paint); box-shadow: none; color: var(--paint-ink, #fff); }
+.lx__item--plain svg { background: rgba(255,255,255,.16); color: inherit; }
+.lx__item--plain span { color: inherit; }
+.lx__models { flex: 1; }
+@media (max-width: 860px) {
+  .lx { grid-template-columns: 1fr; }
+  .lx__photo { min-height: 240px; }
+  .lx__models { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) { #how .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { #how .steps, .lx__models { grid-template-columns: 1fr; } }

@@ -180,3 +180,10 @@ body[data-on="dark"] .dots a { color: var(--on-work); }
 
 /* secondary text on the green accent tile: full white for 5:1 */
 .svc a.svc--accent p { opacity: 1; }
+
+/* Social links in the footer line */
+.legal .social { display: inline-flex; gap: 6px; align-items: center; }
+.legal .social a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(127,127,127,.16); color: inherit; text-decoration: none; transition: background .2s, transform .2s; }
+.legal .social a:hover { background: var(--paint, #12803b); color: #fff; transform: translateY(-1px); }
+.legal .social svg { width: 16px; height: 16px; }
+.legal:has(.social) { opacity: .8; align-items: center; }

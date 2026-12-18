@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/ytbg.css?v=21">
-<link rel="stylesheet" href="assets/css/f-base.css?v=21">
+<link rel="stylesheet" href="assets/css/f-base.css?v=22">
 <link rel="stylesheet" href="assets/css/f-nav.css?v=21">
-<link rel="stylesheet" href="assets/css/f-model.css?v=21">
+<link rel="stylesheet" href="assets/css/f-model.css?v=28">
 <link rel="stylesheet" href="assets/css/f-compact.css?v=21">
 <style>
   /* D-Max's own look: a Work model. Dark graphite, laterite-dust sand, accent follows the paint */
@@ -50,9 +50,9 @@
     <a class="nav__item" href="index.html#vehicles" data-menu="vehicles" aria-haspopup="true" aria-expanded="false" aria-controls="mega-vehicles" aria-current="page">Vehicles<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
     <a class="nav__item" href="trucks.html" data-menu="trucks" aria-haspopup="true" aria-expanded="false" aria-controls="mega-trucks">Trucks<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
     <a href="used.html">Used Cars</a>
-    <a href="rental-lease.html">Lease &amp; Rental</a>
-    <a class="nav__item" href="about.html" data-menu="about" aria-haspopup="true" aria-expanded="false" aria-controls="mega-about">About us<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+    <a href="lease.html">Lease</a>
     <a class="nav__item" href="service.html" data-menu="service" aria-haspopup="true" aria-expanded="false" aria-controls="mega-service">Service<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
+    <a class="nav__item" href="about.html" data-menu="about" aria-haspopup="true" aria-expanded="false" aria-controls="mega-about">About us<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a>
   </nav>
   <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
   <a class="btn" href="index.html#contact">Test drive <i>↗</i></a>
@@ -81,7 +81,7 @@
 
 <!-- 1 · Hero -->
 <section class="block block--dark m-hero" id="overview" data-block="D-Max">
-  <div class="ytbg" data-yt="9rURg5ZV7gk" data-yt-mode="auto" data-yt-title="Isuzu D-Max"><img class="ytbg__poster" src="../assets/img/isuzu/d-max/hero.png" alt="Isuzu D-Max on a rocky hill" style="object-position:62% center"></div>
+  <div class="ytbg" data-yt="9rURg5ZV7gk" data-yt-end="27.0" data-yt-mode="auto" data-yt-title="Isuzu D-Max"><img class="ytbg__poster" src="../assets/img/isuzu/d-max/hero.png" alt="Isuzu D-Max on a rocky hill" style="object-position:62% center"></div>
   <div class="m-hero__inner">
     <div>
       <span class="m-hero__kicker"><span class="paint-dot"></span>Isuzu · Pick-up · 4x4 · Right-hand drive</span>
@@ -140,7 +140,7 @@
 <!-- 4 · Colours -->
 <section class="block block--white" id="colours" data-block="Colours">
   <div class="block__head" data-reveal>
-    <h2 class="block__title block__title--sm">Ten colours<span>. Pick yours.</span></h2>
+    <h2 class="block__title block__title--sm">Ten colours<span>. Turn it around.</span></h2>
     <div class="seg" role="group" aria-label="View"><button class="on" data-view="front">Front</button><button data-view="rear">Rear</button></div>
   </div>
   <div class="conf" data-reveal>
@@ -152,6 +152,7 @@
       <div class="swatches" id="swatches"></div>
       <span class="mono muted" id="colour-note"></span>
     </div>
+    <p class="conf__foot">All ten colours turn 360°. <span class="conf__credit">360° view: Isuzu Australia imagery (Crew Cab 4x4, nearest matching colour; Namibu Orange shown as the X-Terrain; Inishmore Green is a colour approximation made from the Mercury Silver set).</span></p>
   </div>
 </section>
 
@@ -258,15 +259,15 @@
     <div class="loc"><span class="mono" style="opacity:.6">Trucks &amp; fleet</span><h4>Fernandes Truck Center</h4><dl><dt>Address</dt><dd>Martin Luther Kingweg Br290, Wanica</dd><dt>Phone</dt><dd>(+597) 889-8885</dd></dl></div>
     <div class="loc"><span class="mono" style="opacity:.6">24/7</span><h4>Roadside assistance</h4><dl><dt>05–17h</dt><dd><a href="tel:+5978918778">891-8778</a></dd><dt>17–05h</dt><dd><a href="tel:+5978912388">891-2388</a></dd></dl></div>
   </div>
-  <div class="legal"><span>Fernandes Autohandel N.V. · part of Fernandes Group</span><span>Prices in USD, as of December 2026</span><span>Model page · D-Max · demo</span></div>
+  <div class="legal"><span>Fernandes Autohandel N.V. · part of Fernandes Group</span><span>Prices in USD, as of December 2026</span><span>Model page · D-Max · demo</span><span class="social" aria-label="Fernandes on social media"><a href="https://www.facebook.com/FernandesAutohandel/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a><a href="https://www.instagram.com/fernandesautohandel/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/company/fernandes-automotive/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a></span></div>
 </section>
 
-<script src="assets/data/models.js?v=24"></script>
-<script src="assets/js/ytbg.js?v=21"></script>
+<script src="assets/data/models.js?v=25"></script>
+<script src="assets/js/ytbg.js?v=23"></script>
 <script src="assets/js/f-base.js?v=21"></script>
-<script src="assets/js/f-nav.js?v=26"></script>
+<script src="assets/js/f-nav.js?v=28"></script>
 <script src="assets/js/f-logo.js?v=2"></script>
-<script src="assets/js/f-model.js?v=21"></script>
+<script src="assets/js/f-model.js?v=24"></script>
 <script>
   FAHModel({
     id: 'd-max',
@@ -290,17 +291,18 @@
         specs: { 'Cab': 'Crew (double) cab · 5 seats', 'Drive': '4x4', 'Engine': '3.0 diesel · 190 PS / 450 Nm', 'Transmission': '6-speed automatic', 'Wheels': '18" alloy, dark grey', 'Seat trim': 'Leather, 8-way power driver seat', 'Air conditioning': 'Dual-zone automatic', 'Off-road': '4x4, rough terrain mode, rear diff lock, hill descent control' } }
     ],
     colours: [
-      { name: 'Dolomite White',  finish: 'Pearl', hex: '#ecebe6', ink: '#121212', front: 'front-dolomite-white-pearl.png', accent: '#8a7d6a' },
-      { name: 'Splash White',    hex: '#f6f6f4', ink: '#121212', front: 'front-splash-white.png',  accent: '#6d6a63' },
-      { name: 'Mercury Silver',  hex: '#b9bcbf', ink: '#121212', front: 'front-mercury-silver.png', accent: '#6f7378' },
-      { name: 'Kinabalu Gray',   hex: '#6e7073', ink: '#fff',    front: 'front-kinabalu-gray.png' },
-      { name: 'Inishmore Green', hex: '#5f6d63', ink: '#fff',    front: 'front-green.png' },
-      { name: 'Obsidian Gray',   hex: '#474c54', ink: '#fff',    front: 'front-obsidian-gray.png' },
-      { name: 'Onyx Black',      hex: '#1a1b1d', ink: '#fff',    front: 'front-onyx-black.png', accent: '#3a3d42' },
-      { name: 'Red Spinel',      hex: '#8f1a22', ink: '#fff',    front: 'front-red-spinel.png' },
-      { name: 'Namibu Orange',   hex: '#c4401f', ink: '#fff',    front: 'front-namibu-orange.png' },
-      { name: 'Biarritz Blue',   hex: '#1f4fa0', ink: '#fff',    front: 'front-biarritz-blue.png' }
+      { name: 'Dolomite White',  finish: 'Pearl', hex: '#ecebe6', ink: '#121212', front: 'front-dolomite-white-pearl.png', spin: 'moonstone-white-pearl', accent: '#8a7d6a' },
+      { name: 'Splash White',    hex: '#f6f6f4', ink: '#121212', front: 'front-splash-white.png', spin: 'mineral-white',  accent: '#6d6a63' },
+      { name: 'Mercury Silver',  hex: '#b9bcbf', ink: '#121212', front: 'front-mercury-silver.png', spin: 'mercury-silver-metallic', accent: '#6f7378' },
+      { name: 'Kinabalu Gray',   hex: '#6e7073', ink: '#fff',    front: 'front-kinabalu-gray.png', spin: 'wolfram-grey-metallic' },
+      { name: 'Inishmore Green', hex: '#5f6d63', ink: '#fff',    front: 'front-green.png', spin: 'inishmore-green-approx' },
+      { name: 'Obsidian Gray',   hex: '#474c54', ink: '#fff',    front: 'front-obsidian-gray.png', spin: 'obsidian-grey-mica' },
+      { name: 'Onyx Black',      hex: '#1a1b1d', ink: '#fff',    front: 'front-onyx-black.png', spin: 'basalt-black-mica', accent: '#3a3d42' },
+      { name: 'Red Spinel',      hex: '#8f1a22', ink: '#fff',    front: 'front-red-spinel.png', spin: 'magnetic-red-mica' },
+      { name: 'Namibu Orange',   hex: '#c4401f', ink: '#fff',    front: 'front-namibu-orange.png', spin: 'sunstone-orange-mica' },
+      { name: 'Biarritz Blue',   hex: '#1f4fa0', ink: '#fff',    front: 'front-biarritz-blue.png', spin: 'neptune-blue-mica' }
     ],
+    spin: { base: '../assets/img/360/d-max/', n: 36 },
     related: ['mu-x', 'n-series', 'p-series', 'pioneer']
   });
 </script>

@@ -349,3 +349,49 @@ body.nav-hidden .mbar { top: 12px; }
 }
 @media (max-width: 1100px) { .vcards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .vcards { grid-template-columns: 1fr; } .mbar__brochure { padding: 8px 10px; } .vtoggle { font-size: 12px; } }
+
+/* ---------- 360° viewer (FAHSpin) ---------- */
+.spin { position: absolute; inset: 0; display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; }
+.spin[hidden] { display: none; }
+.spin.grab { cursor: grabbing; }
+.spin:focus-visible { box-shadow: inset 0 0 0 2px var(--paint); border-radius: 20px; }
+.spin__img { width: min(88%, 1100px); max-height: 100%; object-fit: contain; pointer-events: none; }
+.spin__hint { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(127,127,127,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 500 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; transition: opacity .5s; pointer-events: none; }
+.spin__hint svg { width: 18px; height: 18px; }
+.spin.used .spin__hint { opacity: 0; }
+.spin__load { position: absolute; left: 50%; bottom: 0; width: 120px; height: 2px; transform: translateX(-50%); background: rgba(127,127,127,.2); border-radius: 2px; overflow: hidden; }
+.spin__load::after { content: ""; position: absolute; inset: 0; background: var(--paint); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .2s; }
+.spin.ready .spin__load { opacity: 0; transition: opacity .4s .3s; }
+.conf__credit { font-size: 12px; }
+.conf .conf__car .spin__img { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; max-width: 1150px; max-height: none; object-fit: contain; opacity: 1; transform: none; transition: none; mix-blend-mode: normal; }
+.conf--photo .spin { background: radial-gradient(ellipse at 50% 62%, #34383f 0%, #111214 72%); }
+
+/* ---------- Generated model pages: gallery strip, colour footnote, swatch-only colours ---------- */
+.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; flex: 1; min-height: 0; scrollbar-width: thin; }
+.strip figure { position: relative; flex: 0 0 min(72vw, 640px); margin: 0; border-radius: 28px; overflow: hidden; scroll-snap-align: start; min-height: 320px; }
+.strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.strip:focus-visible { outline: 2px solid var(--paint); outline-offset: 4px; border-radius: 28px; }
+.conf__foot { margin-top: 10px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; }
+.conf--plain { min-height: 0; grid-template-rows: auto; }
+.conf--plain .conf__bar { border-top: 0; padding-top: 0; }
+.conf--plain .swatches { gap: 10px; }
+.m-hero > .m-hero__img { z-index: 0; }
+.conf__photo { position: relative; flex: 1; min-height: 300px; border-radius: 28px; overflow: hidden; margin-bottom: 16px; }
+.conf__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* static colour photos never catch the pointer, so the 360 underneath stays draggable */
+.conf__car > img { pointer-events: none; }
+/* 360 frames shot in an outdoor scene (Honda UK): fill the stage like a photo */
+.conf .conf__car .spin--scene { border-radius: 28px; overflow: hidden; }
+.conf .conf__car .spin--scene .spin__img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* stage with a scene 360: colours without a 360 sit in the same rounded panel, not on the bare page */
+.conf__stage:has(.spin--scene) { background: linear-gradient(180deg, #eef0f2 0%, #dfe3e7 100%); border-radius: 28px; overflow: hidden; }
+.conf__stage:has(.spin--scene) .conf__ghost { display: none; }
+.conf__stage:has(.spin--scene) .conf__car > img { mix-blend-mode: multiply; }
+
+/* One 360 podium for every studio set (transparent or white-background frames):
+   plain white panel, no model-name ghost, so white-background frames blend in. */
+.conf .conf__stage:has(.spin:not(.spin--scene)) { background: #fff; border: 1px solid #e6e8eb; border-radius: 28px; overflow: hidden; }
+.conf__stage:has(.spin:not(.spin--scene)) .conf__ghost { display: none; }
+.conf .conf__stage:has(.spin:not(.spin--scene)) .spin { background: none; }
+.conf .conf__stage:has(.spin:not(.spin--scene)) .spin__img { mix-blend-mode: multiply; }
+.conf .conf__stage:has(.spin:not(.spin--scene)) .conf__car > img { mix-blend-mode: multiply; }

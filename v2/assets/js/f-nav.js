@@ -21,7 +21,8 @@
   const href = (m) => m.page || (m.world === 'trucks' ? 'trucks.html#' + m.id : (BRANDS[m.brand] ? BRANDS[m.brand].page : HOME + '#vehicles'));
   const home = (anchor) => HOME + anchor;
   const byType = (a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type);
-  const star = (m) => (m.page ? '<i class="mstar" title="Own model page" aria-label="(own model page)">★</i>' : '');
+  // every vehicle now has its own model page, so the ★ marker is only shown for vehicles without one
+  const star = (m) => (m.page || m.world === 'trucks' ? '' : '<i class="mstar" title="No model page yet" aria-label="(no model page yet)">★</i>');
   window.FAH = Object.assign(window.FAH || {}, { esc, price, href, IMG, MODELS, WORLDS, BRANDS, TYPE_ORDER, byType });
 
   const card = (m) => `<a class="mcard${m.studio ? ' mcard--studio' : ''}" href="${href(m)}" data-model="${m.id}"><span class="mcard__img"><img src="${IMG + (m.studio || m.img)}" alt="" loading="lazy" style="object-position:${m.studio ? 'center' : m.pos}"></span><b>${esc(m.name)}${star(m)}</b><span class="mcard__price">${esc(price(m))}</span></a>`;
@@ -40,7 +41,7 @@
       `<a class="mega__link" href="used.html">Used cars <span>→</span></a>` +
       `<a class="mega__link" href="trucks.html">Trucks · Truck Center <span>→</span></a>` +
       `<a class="mega__link mega__link--accent" href="${home('#contact')}">Book a test drive <span>↗</span></a>`;
-    const legend = '<p class="mega__legend"><i class="mstar" aria-hidden="true">★</i> Own model page</p>';
+    const legend = '<p class="mega__legend">Every model has its own page</p>';
     return `<div class="mcards">${rows}</div><div class="mega__side"><span class="mono mega__side-label">More</span>${links}${legend}</div>`;
   };
 
@@ -55,7 +56,7 @@
     const links = `<a class="mega__link" href="trucks.html">All trucks <span>→</span></a>` +
       `<a class="mega__link" href="trucks.html#center">Truck Center <span>→</span></a>` +
       `<a class="mega__link" href="service.html#book">Truck service <span>→</span></a>` +
-      `<a class="mega__link" href="rental-lease.html#business">Lease your fleet <span>→</span></a>` +
+      `<a class="mega__link" href="lease.html#business">Lease your fleet <span>→</span></a>` +
       `<a class="mega__link mega__link--accent" href="trucks.html#request">Request information <span>↗</span></a>`;
     return `<div class="mcards"><div class="mcard-row">${head}<div class="mcard-row__list">${groups}</div></div><div class="mcard-row mcard-row--tc">${center}</div></div><div class="mega__side"><span class="mono mega__side-label">Trucks</span>${links}<p class="mega__legend">Prices and brochures on request</p></div>`;
   };

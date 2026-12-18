@@ -2,6 +2,7 @@
  * Background video from YouTube (demo only).
  * Usage: <div class="ytbg" data-yt="VIDEO_ID" data-yt-mode="auto|hover"><img class="ytbg__poster" ...></div>
  * auto  = starts when visible; hover = starts on pointer enter / focus (tap on touch).
+ * data-yt-end="27.0" (optional): loop back to the start before the brand pay-off / end slate.
  * Final site: replace with self-hosted <video> files supplied by the brands.
  */
 (function () {
@@ -10,20 +11,33 @@
   const buildSrc = (id) =>
     'https://www.youtube-nocookie.com/embed/' + id +
     '?autoplay=1&mute=1&loop=1&playlist=' + id +
-    '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1' +
+    '&controls=0&cc_load_policy=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1' +
     '&origin=' + encodeURIComponent(location.origin);
 
   // Only reveal a frame once YouTube reports it is actually playing (state 1),
   // so a blocked autoplay never shows YouTube's own thumbnail and play button.
   const frames = new Map();
+  const cmd = (frame, func, args) =>
+    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: args || [] }), '*');
+  const noCaptions = (frame) => { cmd(frame, 'unloadModule', ['captions']); cmd(frame, 'unloadModule', ['cc']); };
   window.addEventListener('message', (e) => {
     if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
     let data;
     try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
-    const state = data && data.info && data.info.playerState;
-    if (state === undefined) return;
+    const info = data && data.info;
+    if (!info) return;
     frames.forEach((el, frame) => {
-      if (frame.contentWindow === e.source) el.classList.toggle('is-live', state === 1);
+      if (frame.contentWindow !== e.source) return;
+      if (info.playerState !== undefined) el.classList.toggle('is-live', info.playerState === 1);
+      // Captions draw a black box across the middle of the cropped video: switch them off
+      // whenever playback (re)starts, YouTube turns them back on after a seek or loop.
+      if (info.playerState === 1) noCaptions(frame);
+      // Cut the pay-off: jump back to 0 just before the end slate starts.
+      const end = parseFloat(el.dataset.ytEnd);
+      if (end && typeof info.currentTime === 'number' && info.currentTime >= end) {
+        frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [0, true] }), '*');
+        noCaptions(frame);
+      }
     });
   });
 
