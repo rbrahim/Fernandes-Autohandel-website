@@ -3,85 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fernandes Autohandel — website proposal</title>
+<title>Fernandes Autohandel</title>
+<!-- The root goes straight to the newest version (v2). v1 stays reachable at /v1/. -->
+<meta http-equiv="refresh" content="0; url=v2/">
+<script>location.replace('v2/' + location.search + location.hash);</script>
+<link rel="canonical" href="https://fernandes-autohandel-website.support-6dc.workers.dev/v2/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fernandes Autohandel">
-<meta property="og:title" content="Fernandes Autohandel — website proposal">
+<meta property="og:title" content="Fernandes Autohandel">
 <meta property="og:description" content="Fernandes Autohandel, Paramaribo, since 1953. Honda, GAC and Isuzu.">
-<meta property="og:url" content="https://fernandes-autohandel-website.support-6dc.workers.dev/">
+<meta property="og:url" content="https://fernandes-autohandel-website.support-6dc.workers.dev/v2/">
 <meta property="og:image" content="https://fernandes-autohandel-website.support-6dc.workers.dev/assets/img/og/fernandes.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/brand/favicon/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#01a54e">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; }
-  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; gap: 28px; padding: clamp(20px, 4vw, 56px); background: #141516; color: #f2f1ed; font: 400 16px/1.5 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-  header img { height: 48px; width: auto; }
-  .mono { font: 500 12px 'Geist Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: rgba(242,241,237,.6); }
-  h1 { font-size: clamp(44px, 7vw, 104px); font-weight: 700; letter-spacing: -.06em; line-height: .86; }
-  h1 span { color: #77797a; }
-  .lede { max-width: 36rem; color: rgba(242,241,237,.72); margin-top: 14px; }
-  .versions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
-  .v { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; min-height: 380px; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
-  .v img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .9s cubic-bezier(.22,1,.36,1); }
-  .v::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(14,15,16,.95) 0%, rgba(14,15,16,.6) 45%, rgba(14,15,16,.1) 100%); }
-  .v:hover img { transform: scale(1.04); }
-  .v__tag { position: absolute; top: 20px; left: 20px; font: 500 12px 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .v--new .v__tag { background: #34c46a; color: #141516; }
-  .v h2 { font-size: clamp(36px, 4vw, 60px); font-weight: 700; letter-spacing: -.05em; line-height: .9; }
-  .v ul { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 15px; color: rgba(242,241,237,.8); }
-  .v li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #34c46a; margin: 0 10px 2px 0; }
-  .go { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 46px; padding: 0 6px 0 20px; border-radius: 999px; background: #f2f1ed; color: #141516; font-weight: 500; font-size: 14px; margin-top: 6px; }
-  .go i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #12803b; color: #fff; font-style: normal; transition: transform .35s cubic-bezier(.22,1,.36,1); }
-  .v:hover .go i { transform: rotate(-45deg); }
-  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: rgba(242,241,237,.5); }
-  @media (max-width: 860px) { .versions { grid-template-columns: 1fr; } .v { min-height: 320px; } }
-</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="theme-color" content="#01a54e">
 </head>
-<body>
-<header>
-  <img src="assets/img/brand/fernandes-logo-white.png" alt="Fernandes Autohandel N.V.">
-  <span class="mono">Website proposal · Adept</span>
-</header>
-<div>
-  <h1>Choose a<br><span>version.</span></h1>
-  <p class="lede">Both versions stay online side by side, so you can compare them. Version 2 includes the feedback from the marketing team (December 2026).</p>
-</div>
-<main class="versions">
-  <a class="v" href="v1/index.html">
-    <img src="assets/img/isuzu/mu-x/hero.png" alt="">
-    <span class="v__tag">Version 1 · November 2026</span>
-    <h2>Drive &amp; Work</h2>
-    <ul>
-      <li>Models split into Drive and Work</li>
-      <li>Dark menu (white menu on a separate homepage)</li>
-      <li>Demo prices</li>
-    </ul>
-    <span class="go">Open version 1 <i>→</i></span>
-  </a>
-  <a class="v v--new" href="v2/index.html">
-    <img src="assets/img/fernandes/autoh-nwbouw-170714-fz70-011a_stagesmall.jpg" alt="">
-    <span class="v__tag">Version 2 · December 2026 · New</span>
-    <h2>Vehicles per brand</h2>
-    <ul>
-      <li>One "Vehicles" menu per brand, Trucks on their own</li>
-      <li>Light and dark mode switch</li>
-      <li>Real prices, rental rates and contact details</li>
-    </ul>
-    <span class="go">Open version 2 <i>→</i></span>
-  </a>
-</main>
-<footer><span>Fernandes Autohandel N.V. · Keizerstraat 105-117, Paramaribo</span><span>Demo · not the live website</span></footer>
+<body style="background:#141516">
+<p style="font:16px system-ui,sans-serif;color:#f2f1ed;padding:24px"><a href="v2/" style="color:inherit">Go to the Fernandes Autohandel website</a></p>
 </body>
 </html>
